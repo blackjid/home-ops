@@ -160,6 +160,13 @@
       schedule: ["before 09:00 on monday"],
     },
     {
+      description: "Hold yolov9-onnx build on Python 3.14 until torch CPU and onnxruntime ship cp315 wheels",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["python"],
+      matchFileNames: ["docker/yolov9-onnx/**"],
+      allowedVersions: "<3.15",
+    },
+    {
       description: "Changelog URL for n8n",
       matchPackageNames: ["/n8n/"],
       changelogUrl: "https://github.com/n8n-io/n8n/blob/master/CHANGELOG.md",
