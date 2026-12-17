@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/music-assistant/server
-              tag: nightly@sha256:3f9a7ad3e92c667839b6b12dcebae4a5997a0b09e192b3928aaedd52f4567ae1
+              tag: nightly@sha256:b53ce1234376b83f3824019073d580e0d4ba67806024781f38ae6a208f424dfc
             env:
               TZ: America/Santiago
               LOG_LEVEL: info
