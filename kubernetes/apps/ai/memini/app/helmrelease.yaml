@@ -1,0 +1,77 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: memini
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: memini
+  interval: 1h
+  values:
+    controllers:
+      main:
+        type: deployment
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          main:
+            image:
+              repository: ghcr.io/eleboucher/memini
+            env:
+              MEMINI_BACKEND: postgres
+              MEMINI_EMBED_BASE_URL: https://api.openai.com/v1
+              MEMINI_EMBED_MODEL: text-embedding-3-small
+              MEMINI_CLIENT_DEFAULTS: '{"namespace_scope":"owner_tree"}'
+              MEMINI_RECALL_EMBED_TIMEOUT: 5s
+              MEMINI_POSTGRES_DSN:
+                valueFrom:
+                  secretKeyRef:
+                    name: memini-postgres-app
+                    key: uri
+            envFrom:
+              - secretRef:
+                  name: "{{ .Release.Name }}-secret"
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+    route:
+      main:
+        enabled: true
+        hostnames:
+          - "{{ .Release.Name }}.blkh.dev"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - port: ui
+      mcp:
+        hostnames:
+          - "{{ .Release.Name }}.blkh.dev"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - port: http
+            matches:
+              - path:
+                  value: /mcp
+              - path:
+                  value: /v1
+    serviceMonitor:
+      main:
+        enabled: true
+    grafanaDashboards:
+      enabled: true
+    prometheusRule:
+      enabled: true
+    persistence:
+      data:
+        enabled: false
+      tmp:
+        type: emptyDir
