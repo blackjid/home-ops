@@ -103,7 +103,6 @@ Two instances of [ExternalDNS](https://github.com/kubernetes-sigs/external-dns) 
 
 ---
 
-
 ## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f64f/512.gif" alt="🙏" width="20" height="20"> Gratitude and Thanks
 
 Thanks to all the people who donate their time to the [Home Operations](https://discord.gg/home-operations) Discord community, specially to:
