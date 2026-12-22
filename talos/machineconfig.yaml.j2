@@ -10,6 +10,12 @@ machine:
     apidCheckExtKeyUsage: true
     diskQuotaSupport: true
     rbac: true
+  logging:
+    destinations:
+      - endpoint: tcp://127.0.0.1:6050/
+        format: json_lines
+        extraTags:
+          node: {{ ENV.NODE }}
   token: op://kubernetes/talos/MACHINE_TOKEN
 cluster:
   ca:
@@ -103,6 +109,13 @@ apiVersion: v1alpha1
 kind: WatchdogTimerConfig
 device: /dev/watchdog0
 timeout: 10m
+---
+apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: talos-logs-relay
+url: tcp://127.0.0.1:6050/
+extraTags:
+  node: {{ ENV.NODE }}
 ---
 apiVersion: v1alpha1
 kind: KernelModuleConfig
