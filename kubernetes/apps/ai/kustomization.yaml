@@ -12,3 +12,4 @@ resources:
   - ./namespace.yaml
   - ./hass-mcp/ks.yaml
   - ./hermes/ks.yaml
+  - ./unifi-mcp/ks.yaml
