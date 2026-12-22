@@ -18,5 +18,6 @@ resources:
   - ./prometheus-adapter/ks.yaml
   - ./silence-operator/ks.yaml
   - ./smartctl-exporter/ks.yaml
+  - ./talos-logs-relay/ks.yaml
   - ./unpoller/ks.yaml
   - ./victoria-logs/ks.yaml
