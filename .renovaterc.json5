@@ -15,10 +15,12 @@
   },
   customManagers: [
     {
-      description: "YOLOv9 ONNX image volume reference (not a field the flux manager sees)",
+      description: "Process CNPG extension and image volume references",
       customType: "regex",
-      managerFilePatterns: ["kubernetes/apps/home/frigate/app/helmrelease.yaml"],
-      matchStrings: ["reference:\\s+(?<depName>ghcr\\.io/[^\\s:]+):(?<currentValue>\\S+)"],
+      managerFilePatterns: ["/\\.ya?ml$/"],
+      matchStrings: [
+        "reference:\\s+(?<depName>[^@\\s]+):(?<currentValue>[^@\\s/]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
       datasourceTemplate: "docker",
     },
   ],
@@ -165,6 +167,20 @@
       matchPackageNames: ["python"],
       matchFileNames: ["docker/yolov9-onnx/**"],
       allowedVersions: "<3.15",
+    },
+    {
+      description: "Each ClusterImageCatalog row is one Postgres major, so never move a row to the next major",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
+      description: "Database extension versions omit the Postgres major suffix of the pgsty tags",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/pgsty/cnpg/vchord"],
+      matchFileNames: ["**/database.yaml"],
+      extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)-\\d+$",
     },
     {
       description: "Changelog URL for Spegel",
