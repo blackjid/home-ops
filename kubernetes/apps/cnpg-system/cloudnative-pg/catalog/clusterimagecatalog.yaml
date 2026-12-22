@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/clusterimagecatalog_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 18
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+    - major: 19
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie
+      extensions:
+        - name: vchord
+          image:
+            reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
