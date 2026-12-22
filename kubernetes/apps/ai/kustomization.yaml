@@ -6,10 +6,12 @@ namespace: ai
 
 components:
   - ../../components/alerts
+  - ../../components/cnpg/secret
   - ../../components/kopiur/secret
 
 resources:
   - ./namespace.yaml
   - ./hass-mcp/ks.yaml
   - ./hermes/ks.yaml
+  - ./memini/ks.yaml
   - ./unifi-mcp/ks.yaml
