@@ -103,11 +103,6 @@ Two instances of [ExternalDNS](https://github.com/kubernetes-sigs/external-dns) 
 
 ---
 
-## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2699_fe0f/512.gif" alt="⚙" width="20" height="20"> Infrastructure
-
-This repo pairs with [homelab-infra](https://github.com/blackjid/homelab-infra), where the infrastructure that runs my homelab is declared with Terraform.
-
----
 
 ## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f64f/512.gif" alt="🙏" width="20" height="20"> Gratitude and Thanks
 
