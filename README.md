@@ -103,6 +103,16 @@ Two instances of [ExternalDNS](https://github.com/kubernetes-sigs/external-dns) 
 
 ---
 
+## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2699_fe0f/512.gif" alt="⚙" width="20" height="20"> Hardware
+
+| Node    | Device                                  | CPU                       | RAM   | OS Disk                          | Data Disks                  | Function                          |
+| ------- | --------------------------------------- | ------------------------- | ----- | -------------------------------- | --------------------------- | --------------------------------- |
+| `k8s-0` | ASUS Chromebox 3 (MrChromebox firmware) | Intel Core i7-8550U 4C/8T | 32 GB | 1 TB WD_BLACK SN850X NVMe        | -                           | Kubernetes control plane + worker |
+| `k8s-1` | ASUS Chromebox 3 (MrChromebox firmware) | Intel Core i7-8550U 4C/8T | 32 GB | 1 TB Samsung 980 NVMe            | -                           | Kubernetes control plane + worker |
+| `k8s-2` | Intel NUC8i7BEH                         | Intel Core i7-8559U 4C/8T | 32 GB | 250 GB Samsung 970 EVO Plus NVMe | 1 TB Crucial MX500 SATA SSD | Kubernetes control plane + worker |
+
+---
+
 ## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f64f/512.gif" alt="🙏" width="20" height="20"> Gratitude and Thanks
 
 Thanks to all the people who donate their time to the [Home Operations](https://discord.gg/home-operations) Discord community, specially to:
