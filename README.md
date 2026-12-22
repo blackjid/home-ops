@@ -111,10 +111,13 @@ This repo pairs with [homelab-infra](https://github.com/blackjid/homelab-infra),
 
 ## <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f64f/512.gif" alt="🙏" width="20" height="20"> Gratitude and Thanks
 
-Thanks to all the people who donate their time to the [Home Operations](https://discord.gg/home-operations) Discord community. See [kubesearch.dev](https://kubesearch.dev/) for ideas on what to deploy and how to deploy it.
-
-A lot of inspiration for this repo came from:
+Thanks to all the people who donate their time to the [Home Operations](https://discord.gg/home-operations) Discord community, specially to:
 
 - [onedr0p/home-ops](https://github.com/onedr0p/home-ops)
+- [bjw-s-labs/home-ops](https://github.com/bjw-s-labs/home-ops)
+- [melotic/home-ops](https://github.com/melotic/home-ops)
+- [dsluo/homelab](https://github.com/dsluo/homelab)
 - [billimek/k8s-gitops](https://github.com/billimek/k8s-gitops)
 - [carpenike/k8s-gitops](https://github.com/carpenike/k8s-gitops)
+
+See [kubesearch.dev](https://kubesearch.dev/) for ideas on what to deploy and how to deploy it.
