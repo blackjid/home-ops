@@ -17,11 +17,72 @@ permissions:
   contents: read
 
 env:
+  # renovate: datasource=github-releases depName=kubernetes-sigs/cri-tools
+  CRICTL_VERSION: "1.38.0"
   FLATE_PATH: ./kubernetes/apps
   # renovate: datasource=github-releases depName=home-operations/flate
   FLATE_VERSION: "0.8.3"
 
 jobs:
+  extract-images:
+    if: ${{ github.event_name == 'pull_request' }}
+    name: Extract Images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      images: ${{ steps.extract.outputs.images }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          cache: false
+          install: false
+
+      - name: Extract Images
+        id: extract
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo 'images<<EOF' >> $GITHUB_OUTPUT
+          mise exec "aqua:home-operations/flate@${FLATE_VERSION}" -- flate diff images -o json >> $GITHUB_OUTPUT
+          echo 'EOF' >> $GITHUB_OUTPUT
+
+  pull-images:
+    if: >-
+      ${{
+        needs.extract-images.outputs.images != '[]' &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      }}
+    needs: extract-images
+    name: Pull Images
+    runs-on: ${{ github.event.repository.name }}-runner
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        image: ${{ fromJSON(needs.extract-images.outputs.images) }}
+      max-parallel: 4
+      fail-fast: false
+    steps:
+      - name: Setup Mise
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          cache: false
+          install: false
+
+      - name: Pull Image
+        env:
+          IMAGE: ${{ matrix.image }}
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: mise exec "crictl@${CRICTL_VERSION}" -- crictl pull "$IMAGE"
+
   flate:
     name: Flate
     runs-on: ubuntu-latest
@@ -48,7 +109,9 @@ jobs:
     if: ${{ !cancelled() }}
     name: Build Success
     needs:
+      - extract-images
       - flate
+      - pull-images
     runs-on: ubuntu-latest
     permissions: {}
     steps:
