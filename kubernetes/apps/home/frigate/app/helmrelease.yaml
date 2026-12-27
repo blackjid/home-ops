@@ -83,12 +83,20 @@ spec:
                 - name: gpu
               requests:
                 cpu: 500m
+                memory: 1Gi
               limits:
                 # Enrichments load the jinav1 large + ArcFace models on top of the
                 # detector; upstream asks for 8GB minimum with semantic search on
                 memory: 8Gi
     defaultPodOptions:
       affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values: ["k8s-2"]
         podAntiAffinity:
           # Both apps claim the single iGPU of whichever node they land on, so keep
           # detection off the node that is transcoding
