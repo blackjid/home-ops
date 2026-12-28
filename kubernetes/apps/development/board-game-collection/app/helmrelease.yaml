@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/blackjid/board-game-collection
-              tag: latest@sha256:339eab56c6592e10bb8a12b68fe70383c581c7b6f416a5baefbf5753479ba280
+              tag: latest@sha256:6a7b0f8868ab559d87b7e64572fe57bb9cf481233a842e2a1188932d2167eeee
             env:
               TZ: America/Santiago
               DATA_PATH: /data
